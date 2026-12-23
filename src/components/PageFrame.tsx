@@ -15,8 +15,8 @@ export default function PageFrame({ children }: { children: React.ReactNode }) {
           className="absolute inset-0 h-full w-full object-cover object-top"
         />
 
-        {/* Logo */}
-        <Link href="/" className="absolute left-[5cqw] top-[3.58cqh]">
+        {/* Logo — 리모컨(←/→/OK)으로 하위 페이지에서 홈으로 돌아오는 유일한 경로라 nav item에 포함 */}
+        <Link href="/" data-nav-item className="absolute left-[5cqw] top-[3.58cqh]">
           <Image
             src="/mainLogo.png"
             alt="餘溫 YEO·ON"

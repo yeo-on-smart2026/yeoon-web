@@ -10,8 +10,8 @@ function navItems(): HTMLElement[] {
 }
 
 /**
- * 모찌 컨트롤러(BLE HID) 또는 Pi GPIO 백업 입력이 보내는 OS 키보드 이벤트를
- * '클릭 + 슬라이드' 방식 내비게이션으로 변환한다.
+ * 키보드 이벤트를 화면 내비게이션으로 변환한다. 입력원은 컨트롤러 리모컨 —
+ * useBoothSync가 controller_command(←/→/OK)를 합성 keydown으로 바꿔 넘겨준다.
  *   ArrowRight/Left → [data-nav-item] 간 포커스 이동
  *   Enter           → 포커스된 요소 클릭
  *   Escape          → 열려있는 [data-nav-escape](뒤로가기/닫기 버튼) 클릭, 없으면 router.back()
@@ -43,6 +43,9 @@ export function useKeyboardNav() {
 
       const els = navItems();
       if (els.length === 0) return;
+
+      // 추모 메세지 시트 열고 닫을 때처럼 같은 페이지 안에서 nav item 개수가 바뀌면 범위 안으로 당김
+      if (indexRef.current >= els.length) indexRef.current = els.length - 1;
 
       switch (e.key) {
         case "ArrowRight":

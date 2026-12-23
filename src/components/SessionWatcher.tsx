@@ -1,9 +1,9 @@
 "use client";
 
-import { useActiveSession } from "@/hooks/useActiveSession";
+import { useBoothSync } from "@/hooks/useBoothSync";
 
-/** 화면에 아무것도 그리지 않음 — active_session 폴링 구독만 담당 */
+/** 화면에 아무것도 그리지 않음 — active_session + controller_command 폴링만 담당 */
 export default function SessionWatcher() {
-  useActiveSession();
+  useBoothSync();
   return null;
 }

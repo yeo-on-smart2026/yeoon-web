@@ -65,7 +65,7 @@ export default function MemorialView({
               <button
                 key={m.id}
                 type="button"
-                data-nav-item
+                data-nav-item={message ? undefined : true}
                 onClick={() => setSelected(i)}
                 className="flex items-center gap-[1.6cqw] rounded-xl bg-[#fdf9f3] px-[2.4cqw] py-[1.3cqw] text-left shadow-md"
               >
@@ -102,6 +102,7 @@ export default function MemorialView({
               <button
                 type="button"
                 data-nav-escape
+                data-nav-item
                 onClick={() => setSelected(null)}
                 className="absolute right-[4cqw] top-[3cqh] text-[3cqw] text-[#9c7b4a]"
                 aria-label="닫기"
